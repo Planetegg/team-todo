@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#a3161a">
+<title>ACBC QLD team to-do</title>
+<style>
+:root{--bg:#f4f4f2;--panel:#fff;--ink:#111;--soft:#5c5c5c;--line:#e2e2df;--red:#a3161a}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--panel:#1c1c1c;--ink:#f2f2f2;--soft:#a8a8a8;--line:#2e2e2e}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.01em}
+.pad{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--red);color:#fff;padding-top:max(22px,env(safe-area-inset-top));padding-bottom:14px}
+header h1{font-size:26px}
+header p{margin:4px 0 0;opacity:.9;font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--red);padding-top:8px;padding-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px}
+nav a{color:#fff;background:rgba(255,255,255,.18);text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:20px}
+main{padding-top:18px;padding-bottom:28px}
+.view{display:none;scroll-margin-top:120px}
+.view:target{display:block}
+main:not(:has(.view:target)) #today{display:block}
+body:has(#today:target) nav a[href="#today"],body:has(#tomorrow:target) nav a[href="#tomorrow"],body:has(#week:target) nav a[href="#week"],body:has(#tiffany:target) nav a[href="#tiffany"],body:has(#vivian:target) nav a[href="#vivian"],body:has(#watch:target) nav a[href="#watch"],
+body:not(:has(.view:target)) nav a[href="#today"]{background:#fff;color:var(--red)}
+.vh{font-size:24px;margin:2px 0 2px}
+.vin{color:var(--soft);margin:0 0 14px;font-size:15px}
+.lead{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.col,.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.col h2{font-size:22px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.col h2 small{font-size:13px;font-weight:600;color:var(--soft)}
+.role{color:var(--soft);font-size:15px;margin:4px 0 8px}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line);padding:12px 0}
+label{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--red)}
+.t{font-weight:600}
+.d{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;margin-left:6px;vertical-align:2px}
+.tag.soft{background:var(--line);color:var(--ink)}
+li:has(> label input:checked) .t,li:has(> label input:checked) .d{text-decoration:line-through;color:var(--soft)}
+ol.top{margin:6px 0 0 38px;padding-left:18px;font-size:15px}
+ol.top li{border:0;padding:2px 0}
+h2.sec{font-size:22px;margin:26px 0 10px}
+.box h3{font-size:19px;margin-bottom:8px}
+.box ul li{padding:9px 0}
+.box ul li:first-child{border-top:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.watch li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:12px 0}
+.watch .who{color:var(--soft);font-size:14px;font-weight:600;text-align:right}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px}
+.step{border-top:6px solid var(--line);padding-top:8px}
+.step.now{border-color:var(--red)}
+.step.end{border-color:var(--ink)}
+.step b{display:block;font-size:17px}
+.step span{color:var(--soft);font-size:15px}
+.note{color:var(--soft);font-size:14px;margin-top:12px}
+.donebox{border-left:6px solid #1f7a3a;margin-bottom:14px}
+.donebox h3{color:#1f7a3a}
+@media (prefers-color-scheme:dark){.donebox{border-left-color:#4cc274}.donebox h3{color:#4cc274}}
+.donebox li::before{content:"✓  ";color:#1f7a3a;font-weight:700}
+@media (prefers-color-scheme:dark){.donebox li::before{color:#4cc274}}
+.box p.d{margin:0 0 4px}
+footer{color:var(--soft);font-size:13px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+@media (max-width:600px){.watch li{grid-template-columns:1fr}.watch .who{text-align:left}}
+</style>
+</head>
+<body>
+<header class="pad">
+  <div class="wrap">
+    <h1>ACBC QLD team to-do</h1>
+    <p>Week of 14 Dec 2026 · Updated Tue 15 Dec, 12:46pm</p>
+  </div>
+</header>
+<nav class="pad" aria-label="Sections">
+  <div class="wrap">
+    <a href="#today">Today</a>
+    <a href="#tomorrow">Tomorrow</a>
+    <a href="#week">Thu–Fri</a>
+    <a href="#tiffany">Tiffany</a>
+    <a href="#vivian">For Vivian</a>
+    <a href="#watch">Watch out</a>
+  </div>
+</nav>
+<main class="pad">
+  <div class="wrap">
+
+    <section class="view" id="today">
+      <h2 class="vh">Today, Tue 15 Dec</h2>
+      <p class="vin">In: Duy, Poppy and Marnie in the office. Tiffany from home.</p>
+
+      <div class="box donebox">
+        <h3>Done today</h3>
+        <ul>
+          <li><b>VIP list sent to Michael</b> at 11:55, cc Vivian. 41 names, every title checked (new Governor, new Consul-General, DFAT Director, Amanda Stoker's new role; Lord Mayor still Adrian Schrinner). Michael to send his Yes/No picks by Fri 18 Dec.</li>
+          <li><b>Corporate tables list made:</b> 55 companies from last year's tables, sponsors and members, with membership status. Poppy to check it.</li>
+          <li><b>Port of Brisbane membership checked:</b> Marnie emailed Vivian at 11:53.</li>
+          <li><b>Coffee invite sent to JCU's Chief Marketing Officer</b> at 10:30, with the 2027 event calendar.</li>
+        </ul>
+      </div>
+      <div class="cols">
+  <div class="col">
+    <h2>Duy <small>CNY lead</small></h2>
+    <div class="role">CNY list to Michael, then calls.</div>
+    <ul>
+      <li>
+        <label for="t-0-0"><input type="checkbox" id="t-0-0">
+          <span><span class="t">Ask Vivian who signs the invitations</span><span class="d">She was cc&#39;d on the VIP list email. Need her answer by Fri.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="t-0-1"><input type="checkbox" id="t-0-1" checked>
+          <span><span class="t">Email the VIP list to Michael Choi, cc Vivian</span><span class="tag soft">done</span><span class="d">Done: sent 11:55 today. Michael to reply by Fri 18 Dec.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="t-0-2"><input type="checkbox" id="t-0-2">
+          <span><span class="t">Send Shiao Lu the 2027 calendar, Christmas photo and message</span><span class="d">Port of Brisbane&#39;s membership is already checked (Marnie, 11:53).</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="t-0-3"><input type="checkbox" id="t-0-3">
+          <span><span class="t">Make 3 renewal calls</span><span class="d">Goal: book a call with Vivian.</span></span>
+        </label>
+        <ol class="top"><li>VanEck Australia: Claudia Catalanotto (due today; Sydney-based)</li><li>Shafston International College: Peter Wei (due now; CNY sponsor last year)</li><li>Brisbane EDA: John Cowie (expired 31 Oct; on the QLD exco)</li></ol>
+      </li>
+      <li>
+        <label for="t-0-4"><input type="checkbox" id="t-0-4">
+          <span><span class="t">Log calls and post call log screenshot</span><span class="d">Screenshot in WeChat at end of day.</span></span>
+        </label>
+      </li>
+    </ul>
+  </div>
+  <div class="col">
+    <h2>Marnie <small>calls + drafts</small></h2>
+    <div class="role">Calls, then drafts for Vivian.</div>
+    <ul>
+      <li>
+        <label for="t-1-0"><input type="checkbox" id="t-1-0">
+          <span><span class="t">Make 3 renewal calls</span><span class="d">Goal: book a call with Vivian.</span></span>
+        </label>
+        <ol class="top"><li>Department of Education: Susan Brook (expired 1 Oct)</li><li>Yumplicity Food Group: Yoram Cohen (expired 21 Sep)</li><li>ADZ Energy: Daniel Liu (expired 15 Sep; invited to the Mining working group)</li></ol>
+      </li>
+      <li>
+        <label for="t-1-1"><input type="checkbox" id="t-1-1">
+          <span><span class="t">Draft the no-answer SMS and LinkedIn message</span><span class="d">Ask them to call back about their membership and a call with Vivian. Post in WeChat for Vivian.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="t-1-2"><input type="checkbox" id="t-1-2">
+          <span><span class="t">Draft email to Chloe and Nick Jackson at Morgans</span><span class="d">Attach the 2027 calendar. Screenshot to WeChat. Don&#39;t send yet.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="t-1-3"><input type="checkbox" id="t-1-3">
+          <span><span class="t">Set up the shared outreach tracker</span><span class="d">Two tabs: members and non-members.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="t-1-4"><input type="checkbox" id="t-1-4">
+          <span><span class="t">Log calls and post call log screenshot</span><span class="d">Screenshot in WeChat at end of day.</span></span>
+        </label>
+      </li>
+    </ul>
+  </div>
+  <div class="col">
+    <h2>Poppy <small>calls + CNY numbers</small></h2>
+    <div class="role">Hotel calls, then CNY numbers.</div>
+    <ul>
+      <li>
+        <label for="t-2-0"><input type="checkbox" id="t-2-0">
+          <span><span class="t">Make 3 renewal calls</span><span class="d">Goal: book a call with Vivian. Also ask about a CNY table.</span></span>
+        </label>
+        <ol class="top"><li>Brisbane Airport Corporation: Vickey Wong (expired 1 Oct; Vivian wants a meeting)</li><li>John Paul International College: Russell Welch (due 18 Mar; had a CNY table)</li><li>Trade &amp; Investment Queensland: Scott Ashton (due 30 Mar; had 2 CNY tables)</li></ol>
+      </li>
+      <li>
+        <label for="t-2-1"><input type="checkbox" id="t-2-1">
+          <span><span class="t">Read the VIP list sent to Michael (41 names)</span><span class="d">So you know who is on it. File: CNY2027_VIP_List_for_Michael.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="t-2-2"><input type="checkbox" id="t-2-2">
+          <span><span class="t">Start the 2026 CNY numbers summary</span><span class="d">Costs, revenue, ticket prices. Finish Fri.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="t-2-3"><input type="checkbox" id="t-2-3">
+          <span><span class="t">Check the corporate tables list</span><span class="d">55 companies are already listed from last year&#39;s tables. File: CNY2027_Corporate_Tables_List (Downloads &gt; CNY 2027 on Duy&#39;s PC). Add anyone missing.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="t-2-4"><input type="checkbox" id="t-2-4">
+          <span><span class="t">Send the CNY save-the-date calendar invite</span><span class="d">Like the other ACBC branches do, so we can see how many want to come. Show Vivian first. Venue still to be confirmed.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="t-2-5"><input type="checkbox" id="t-2-5">
+          <span><span class="t">Log calls and post call log screenshot</span><span class="d">Screenshot in WeChat at end of day.</span></span>
+        </label>
+      </li>
+    </ul>
+  </div></div>
+      <h2 class="sec">Call rules (everyone)</h2>
+      <div class="box">
+        <ul>
+          <li>Call <b>corporate, large and medium members</b> whose membership has expired or is due soon.</li>
+          <li>Say: we have a new Branch Manager, Vivian, and a 2027 event calendar. Vivian would like a short call about your membership.</li>
+          <li>Goal: <b>book a call with Vivian</b>, so they renew.</li>
+          <li>Vivian's times: Wed 1:30–5pm, Thu 10:30am–3pm (CBD), Fri flexible. Last start 4pm.</li>
+          <li>After each call: update SwiftFox and the "Must do" membership list (contacted, meeting booked, notes, follow-up).</li>
+          <li>No answer: SMS + LinkedIn invite, mark "did not answer".</li>
+          <li>Emails and LinkedIn messages go to Vivian first.</li>
+          <li>Don't call Corpay (Vivian handles it) or James Cook University (Duy is on it).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="view" id="tomorrow">
+      <h2 class="vh">Tomorrow, Wed 16 Dec</h2>
+      <p class="vin">In: Duy and Marnie, office. Poppy is off.</p>
+
+      <div class="lead"><b>Start of the day, both:</b> follow up today's no-answers (SMS + LinkedIn), then 3 renewal calls each.</div>
+      <div class="cols">
+  <div class="col">
+    <h2>Duy <small>last day in this week</small></h2>
+    <div class="role">Lock in what you can. Poppy covers CNY on Fri.</div>
+    <ul>
+      <li>
+        <label for="m2-0-0"><input type="checkbox" id="m2-0-0">
+          <span><span class="t">Follow-ups, then 3 renewal calls</span><span class="d">Today&#39;s no-answers first. For Global X, check the plan with Vivian before calling.</span></span>
+        </label>
+        <ol class="top"><li>Global X: Nicholas Vedelago (expired 23 Oct)</li><li>Plato Investment Management: ask for a senior person (due 18 Mar)</li><li>Antipodes Partners: Jacob Mitchell (due 1 Apr)</li></ol>
+      </li>
+      <li>
+        <label for="m2-0-1"><input type="checkbox" id="m2-0-1">
+          <span><span class="t">Contact the Parliament House functions team</span><span class="d">Hold the date. Ask about seats, menu, AV, security and if an MP must host. function.bookings@parliament.qld.gov.au</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="m2-0-2"><input type="checkbox" id="m2-0-2">
+          <span><span class="t">Call Michael Choi</span><span class="d">Confirm the date. His VIP picks are due Fri 18 Dec (list sent Tue).</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="m2-0-3"><input type="checkbox" id="m2-0-3">
+          <span><span class="t">Contact CCCA</span><span class="d">Are they co-hosting, and how many tables? In a 200-seat room, agree early.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="m2-0-4"><input type="checkbox" id="m2-0-4">
+          <span><span class="t">Leave a CNY handover for Poppy in WeChat</span><span class="tag">before you leave</span><span class="d">What&#39;s done, what&#39;s waiting, and what she should chase on Fri.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="m2-0-5"><input type="checkbox" id="m2-0-5">
+          <span><span class="t">Log calls and post call log screenshot</span><span class="d">Screenshot in WeChat at end of day.</span></span>
+        </label>
+      </li>
+    </ul>
+  </div>
+  <div class="col">
+    <h2>Marnie <small>drafts + HK prep</small></h2>
+    <div class="role">Invite emails, and get HK ready for Tiffany.</div>
+    <ul>
+      <li>
+        <label for="m2-1-0"><input type="checkbox" id="m2-1-0">
+          <span><span class="t">Follow-ups, then 3 renewal calls</span><span class="d">Today&#39;s no-answers first.</span></span>
+        </label>
+        <ol class="top"><li>Australia Venus Resource: Irina Zhang (due 7 Apr)</li><li>Alliance Pharma (Resolian): Harpeet Johal-Meredith (due 10 Apr)</li><li>Australia Academy International: find a contact (expired Jul)</li></ol>
+      </li>
+      <li>
+        <label for="m2-1-1"><input type="checkbox" id="m2-1-1">
+          <span><span class="t">Start rewriting the CNY invite emails</span><span class="d">Consul-General first. More diplomatic. Due Fri.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="m2-1-2"><input type="checkbox" id="m2-1-2">
+          <span><span class="t">Pull past event costs and revenue for the HK event</span><span class="d">From the shared drive, so Tiffany can start the budget on Thursday.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="m2-1-3"><input type="checkbox" id="m2-1-3">
+          <span><span class="t">Update the call script with today&#39;s pushback</span><span class="d">From the WeChat chat.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="m2-1-4"><input type="checkbox" id="m2-1-4">
+          <span><span class="t">Log calls and post call log screenshot</span><span class="d">Screenshot in WeChat at end of day.</span></span>
+        </label>
+      </li>
+    </ul>
+  </div></div>
+    </section>
+
+    <section class="view" id="week">
+      <h2 class="vh">Thu 17 and Fri 18 Dec</h2>
+      <p class="vin">Thu: Tiffany and Marnie, office. Fri: Marnie and Poppy. Duy is off.</p>
+
+      <div class="lead"><b>Every day:</b> follow-ups first, then new calls. Log in SwiftFox and the tracker. Screenshot in WeChat.</div>
+      <div class="cols">
+  <div class="col">
+    <h2>Marnie <small>Thu + Fri</small></h2>
+    <div class="role">HK event with Tiffany on Thu, invite emails on Fri.</div>
+    <ul>
+      <li>
+        <label for="w3-0-0"><input type="checkbox" id="w3-0-0">
+          <span><span class="t">HK event with Tiffany: budget, venue, speakers</span><span class="tag soft">Thu</span><span class="d">See the Tiffany tab.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="w3-0-1"><input type="checkbox" id="w3-0-1">
+          <span><span class="t">Send the rewritten CNY invite emails to Vivian</span><span class="tag soft">Fri</span><span class="d">Consul-General, government, corporate tables.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="w3-0-2"><input type="checkbox" id="w3-0-2">
+          <span><span class="t">Finish the call script and objection guide</span><span class="d">Use the pushback posted in the chat.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="w3-0-3"><input type="checkbox" id="w3-0-3">
+          <span><span class="t">Finish the Young Professional Membership proposal</span><span class="d">For the QLD Board.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="w3-0-4"><input type="checkbox" id="w3-0-4">
+          <span><span class="t">Admin: printer, office Wi-Fi, extra office key</span></span>
+        </label>
+      </li>
+    </ul>
+  </div>
+  <div class="col">
+    <h2>Poppy <small>Fri</small></h2>
+    <div class="role">CNY money and prizes. Covers CNY while Duy is out.</div>
+    <ul>
+      <li>
+        <label for="w3-1-0"><input type="checkbox" id="w3-1-0">
+          <span><span class="t">Read Duy&#39;s CNY handover in WeChat</span><span class="d">Chase any replies from Michael, CCCA or Parliament House.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="w3-1-1"><input type="checkbox" id="w3-1-1">
+          <span><span class="t">Finish the 2026 CNY numbers summary</span><span class="d">Costs, revenue, ticket prices.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="w3-1-2"><input type="checkbox" id="w3-1-2">
+          <span><span class="t">Draft CNY budget and ticket prices</span><span class="d">For about 200 seats at Parliament House. Single, half table, full table.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="w3-1-3"><input type="checkbox" id="w3-1-3">
+          <span><span class="t">Update the sponsorship packages</span><span class="d">From the 2026 prospectus. Vivian asked to improve it.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="w3-1-4"><input type="checkbox" id="w3-1-4">
+          <span><span class="t">Finish the corporate tables list</span><span class="d">Add contacts and who asks whom. Matthew wants the companies that had tables asked first.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="w3-1-5"><input type="checkbox" id="w3-1-5">
+          <span><span class="t">Follow up this week&#39;s renewal calls</span><span class="d">Chase no-answers and confirm any calls booked with Vivian. Brisbane Airport first.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="w3-1-6"><input type="checkbox" id="w3-1-6">
+          <span><span class="t">If time: raffle prizes, hotel list, admin</span><span class="d">Name tags, banner repair, Jingle &amp; Mingle photos.</span></span>
+        </label>
+      </li>
+    </ul>
+  </div></div>
+      <h2 class="sec">Next week, before Christmas</h2>
+      <div class="steps">
+        <div class="step now"><b>Mon 21 Dec</b><span>VIP letters ready</span></div>
+        <div class="step now"><b>Tue 22 Dec</b><span>VIP invites out, sponsors approached, tickets set up</span></div>
+        <div class="step"><b>Wed 23 Dec</b><span>First marketing email, corporate table emails</span></div>
+        <div class="step end"><b>24 Dec - 4 Jan</b><span>Christmas break</span></div>
+      </div>
+    </section>
+
+    <section class="view" id="tiffany">
+      <h2 class="vh">Handover for Tiffany, Thu 17 Dec</h2>
+      <p class="vin">In Thursday: you and Marnie, office.</p>
+
+      <div class="two">
+        <div class="box">
+          <h3>Where things are</h3>
+          <ul>
+            <li><b>Calls:</b> renewal calls to corporate, large and medium members whose membership has expired or is due. Goal: book a call with Vivian so they renew.</li>
+            <li><b>Where to log:</b> SwiftFox and the "Must do" membership list (14 Dec). SMS and LinkedIn drafts are in WeChat.</li>
+            <li><b>HK event:</b> Gateway to Growth with the Australia Hong Kong Business Council, Wed 17 Feb 2027. You and Marnie run it.</li>
+            <li><b>CNY Gala:</b> Duy and Poppy run it. Likely Parliament House, with no event organiser.</li>
+            <li><b>Rule:</b> emails and LinkedIn messages go to Vivian first.</li>
+            <li><b>Booking Vivian:</b> Thu 10:30am–3pm (CBD), Fri flexible. Last start 4pm. Corporate, large and medium members only.</li>
+          </ul>
+          <h3 style="margin-top:18px">Who to ask</h3>
+          <ul>
+            <li>HK event, calls, tracker: <b>Marnie</b></li>
+            <li>CNY Gala: <b>Duy</b> or <b>Poppy</b></li>
+            <li>Anything that needs an OK: <b>Vivian</b></li>
+          </ul>
+          <div class="note">Written Tue 15 Dec. Check WeChat for anything newer.</div>
+        </div>
+        <div class="cols">
+  <div class="col">
+    <h2>Tiffany <small>Thu 17 Dec</small></h2>
+    <div class="role">HK event with Marnie, plus calls.</div>
+    <ul>
+      <li>
+        <label for="f-0-0"><input type="checkbox" id="f-0-0">
+          <span><span class="t">Catch up on WeChat from Tue and Wed</span><span class="d">Call logs, drafts and Vivian&#39;s answers.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="f-0-1"><input type="checkbox" id="f-0-1">
+          <span><span class="t">Follow-ups, then 2 renewal calls</span><span class="d">Goal: book a call with Vivian (Thu 10:30am–3pm or Fri). Log in SwiftFox and the membership list.</span></span>
+        </label>
+        <ol class="top"><li>Bond University: Siyu Wang (due 28 Apr)</li><li>Australian Vinegar: Mark De Monte (due 29 Apr)</li></ol>
+      </li>
+      <li>
+        <label for="f-0-2"><input type="checkbox" id="f-0-2">
+          <span><span class="t">HK event: draft the budget and ticket price</span><span class="d">With Marnie. Use past event costs and revenue (Marnie pulls them Wed).</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="f-0-3"><input type="checkbox" id="f-0-3">
+          <span><span class="t">HK event: shortlist a sponsored venue</span><span class="d">From Poppy&#39;s hotel calls (The Star, Sofitel, Emporium, W). Note capacity, catering, AV.</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="f-0-4"><input type="checkbox" id="f-0-4">
+          <span><span class="t">HK event: list 3 speakers and some sponsors</span></span>
+        </label>
+      </li>
+      <li>
+        <label for="f-0-5"><input type="checkbox" id="f-0-5">
+          <span><span class="t">End of day: screenshot and a short handover in WeChat</span><span class="d">What you did and what&#39;s next, for whoever is in next.</span></span>
+        </label>
+      </li>
+    </ul>
+  </div></div>
+      </div>
+    </section>
+
+    <section class="view" id="vivian">
+      <h2 class="vh">For Vivian</h2>
+      <p class="vin">What needs your decision this week.</p>
+
+      <div class="lead">Two things need your decision this week: the VIP invitations and Parliament House. Also, we are booking renewal calls with expired and due corporate members into your meeting times.</div>
+      <div class="two">
+        <div class="box">
+          <h3>VIP invitations</h3>
+          <p class="d">The VIP list is ready: 35 people from 2025 and 2026 plus 6 new ideas (41 in all), on one clean page with a Yes/No switch for Michael. All titles are checked (the Lord Mayor is still Adrian Schrinner). Sent to Michael at 11:55 today, cc Vivian. Waiting for his Yes/No picks by Fri 18 Dec. Companies we ask to take tables are on a separate list (55 companies). Invites need to go out by Tue 22 Dec (last year they went in late Nov).</p>
+          <ul class="watch">
+  <li><div><span class="t">VIP list sent</span><span class="d">Sent to Michael at 11:55, cc you: 41 names, 6 of them new ideas. Nothing for you to do.</span></div><div class="who">FYI</div></li>
+  <li><div><span class="t">Who signs</span><span class="d">Steve, you, or both? Last year it was Gerard Robb.</span></div><div class="who">By Fri</div></li></ul>
+        </div>
+        <div class="box">
+          <h3>Parliament House</h3>
+          <p class="d">The biggest indoor room seats about 176-200 for dinner (both halls together, or the Undumbi Room). Only the outdoor lawn fits 350 like last year. CCCA alone took 80 seats in 2026.</p>
+          <ul class="watch">
+  <li><div><span class="t">Booking</span><span class="d">Is it booked for Wed 10 Feb, and who is our contact? Matthew&#39;s 1 Dec notes said 16 or 17 Feb.</span></div><div class="who">This week</div></li>
+  <li><div><span class="t">Seats</span><span class="d">OK to cap tickets at about 200 and sell tables first? Members: in 2026, 18 member organisations paid for about 74 seats. Only 8 of them are still members (about 40 seats), or about 55-60 seats with TIQ and Shafston. We have 46 members now (69 in Dec 2025). Poppy&#39;s save-the-date invite will show how many want to come.</span></div><div class="who">This week</div></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="watch">
+      <h2 class="vh">Watch out</h2>
+      <p class="vin">Risks for the CNY Gala and who handles them.</p>
+
+      <div class="lead"><b>CNY Gala:</b> Wed 10 Feb 2027 (not final), likely at Parliament House (about 176-200 seated indoors), with no event organiser. Duy leads, Poppy helps.</div>
+      <div class="box"><ul class="watch">
+  <li><div><span class="t">Smaller room</span><span class="d">Parliament House seats about 176-200 for dinner indoors. Only the outdoor lawn (up to 500) fits more, which is risky in Feb heat or rain. About 350 came in 2026. Fewer seats means price and sponsors matter more. Sell tables first and keep a waitlist.</span></div><div class="who">Vivian to decide</div></li>
+  <li><div><span class="t">No event organiser</span><span class="d">In 2026 Smile Marketing ran tickets, payments, invite emails, SMS, the guest list and the marketing kit. This year we do it all. See the split below.</span></div><div class="who">Whole team</div></li>
+  <li><div><span class="t">Short on time</span><span class="d">Last year VIP invites went out in late Nov, 13 weeks before the 26 Feb dinner. We have 8 weeks, and Christmas takes 2. Chinese New Year is Sat 6 Feb, so VIP diaries fill fast.</span></div><div class="who">Invites out by Tue 22 Dec</div></li>
+  <li><div><span class="t">Date clash</span><span class="d">The HK event is on 17 Feb. If CNY moves to 16 or 17 Feb, they clash.</span></div><div class="who">Vivian to decide</div></li>
+  <li><div><span class="t">CCCA seats</span><span class="d">In 2026 CCCA took 10 tables (80 seats) for $25,000-$30,000 (the files differ). In a 200-seat room that&#39;s 40% of the seats. Agree their number early.</span></div><div class="who">Duy, this week</div></li>
+  <li><div><span class="t">Duy is out Thu and Fri</span><span class="d">Duy is in Tue and Wed this week. He leaves a CNY handover in WeChat on Wed, and Poppy covers CNY on Fri.</span></div><div class="who">Duy and Poppy</div></li>
+  <li><div><span class="t">Parliament House rules</span><span class="d">Catering is in-house only (per venue listings). Ask about guest names for security, AV, room for the lion dance, and whether an MP must host us.</span></div><div class="who">Duy to ask</div></li>
+  <li><div><span class="t">Who signs the invitations</span><span class="d">Last year&#39;s invitations came from Gerard Robb (CEO).</span></div><div class="who">Vivian to decide</div></li>
+  <li><div><span class="t">One guest list</span><span class="d">In 2026 the VIP, CCCA and free seats weren&#39;t on Eventbrite, so lists had to be cross-checked. Keep every guest in one list from day one.</span></div><div class="who">Poppy</div></li>
+  <li><div><span class="t">Team over the break</span><span class="d">Who works 24 Dec - 4 Jan? Some of us are busy or away in January. Jack may help.</span></div><div class="who">Everyone</div></li>
+  <li><div><span class="t">Ticket price</span><span class="d">Vivian doesn&#39;t want less income than 2026. Single seats were $286-$308 incl GST.</span></div><div class="who">Poppy&#39;s budget</div></li></ul></div>
+      <h2 class="sec">No organiser: who does what</h2>
+      <div class="lead">Suggested split. Check it with Vivian.</div>
+      <div class="box"><ul class="watch">
+  <li><div><span class="t">Venue</span><span class="d">Book Parliament House: room, menu, AV, security list, floor plan.</span></div><div class="who">Duy</div></li>
+  <li><div><span class="t">VIPs</span><span class="d">Michael&#39;s list, invitations, RSVPs, VIP seating.</span></div><div class="who">Duy</div></li>
+  <li><div><span class="t">Program</span><span class="d">Run sheet, MC, speeches, performers (via CCCA), photographer.</span></div><div class="who">Duy</div></li>
+  <li><div><span class="t">Tickets and payments</span><span class="d">Ticket page, card payments, invoices for tables.</span></div><div class="who">Poppy</div></li>
+  <li><div><span class="t">Guest list</span><span class="d">One list for paid, VIP, CCCA and free seats. Share it weekly.</span></div><div class="who">Poppy</div></li>
+  <li><div><span class="t">Sponsors and raffle</span><span class="d">Packages, sponsor seats, prizes.</span></div><div class="who">Poppy</div></li>
+  <li><div><span class="t">Invites and marketing</span><span class="d">Invite emails, SMS, one-page flyer with QR code, WeChat and LinkedIn posts.</span></div><div class="who">Ask Vivian (Marnie?)</div></li>
+  <li><div><span class="t">On the night</span><span class="d">Check-in desk, greeters, seating, raffle. Young Leaders helped in 2026.</span></div><div class="who">Everyone</div></li></ul></div>
+      <h2 class="sec">Key dates</h2>
+      <div class="steps">
+        <div class="step now"><b>Tue 15 Dec</b><span>Officials list to Michael</span></div>
+        <div class="step"><b>Fri 18 Dec</b><span>Venue, date, VIP picks, CCCA tables, budget</span></div>
+        <div class="step"><b>Tue 22 Dec</b><span>VIP invitations out</span></div>
+        <div class="step"><b>Tue 5 Jan</b><span>Ticket sales open</span></div>
+        <div class="step"><b>Fri 22 Jan</b><span>Early bird ends, VIP RSVPs due</span></div>
+        <div class="step end"><b>Wed 10 Feb</b><span>Gala dinner</span></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="pad">
+  <div class="wrap">Ticked = done. The green box shows what is finished today. Updated by Duy.</div>
+</footer>
+<script>
+// Optional: remembers ticks on this device. The page works without it.
+(function(){var K="acbc-todo-site",s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+document.querySelectorAll("main input[type=checkbox]").forEach(function(b){if(b.id in s)b.checked=s[b.id];
+b.addEventListener("change",function(){s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}})});})();
+</script>
+</body>
+</html>
