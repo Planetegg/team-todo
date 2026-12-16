@@ -24,9 +24,9 @@ nav a{color:#fff;background:rgba(255,255,255,.18);text-decoration:none;font-weig
 main{padding-top:18px;padding-bottom:28px}
 .view{display:none;scroll-margin-top:120px}
 .view:target{display:block}
-main:not(:has(.view:target)) #today{display:block}
+main:not(:has(.view:target)) #tomorrow{display:block}
 body:has(#today:target) nav a[href="#today"],body:has(#tomorrow:target) nav a[href="#tomorrow"],body:has(#week:target) nav a[href="#week"],body:has(#tiffany:target) nav a[href="#tiffany"],body:has(#vivian:target) nav a[href="#vivian"],body:has(#watch:target) nav a[href="#watch"],
-body:not(:has(.view:target)) nav a[href="#today"]{background:#fff;color:var(--red)}
+body:not(:has(.view:target)) nav a[href="#tomorrow"]{background:#fff;color:var(--red)}
 .vh{font-size:24px;margin:2px 0 2px}
 .vin{color:var(--soft);margin:0 0 14px;font-size:15px}
 .lead{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
@@ -74,13 +74,13 @@ footer{color:var(--soft);font-size:13px;padding-bottom:max(24px,env(safe-area-in
 <header class="pad">
   <div class="wrap">
     <h1>ACBC QLD team to-do</h1>
-    <p>Week of 14 Dec 2026 · Updated Tue 15 Dec, 12:46pm</p>
+    <p>Week of 14 Dec 2026 · Updated Wed 16 Dec, 11:05am</p>
   </div>
 </header>
 <nav class="pad" aria-label="Sections">
   <div class="wrap">
-    <a href="#today">Today</a>
-    <a href="#tomorrow">Tomorrow</a>
+    <a href="#today">Tue 15</a>
+    <a href="#tomorrow">Wed 16 (today)</a>
     <a href="#week">Thu–Fri</a>
     <a href="#tiffany">Tiffany</a>
     <a href="#vivian">For Vivian</a>
@@ -91,11 +91,11 @@ footer{color:var(--soft);font-size:13px;padding-bottom:max(24px,env(safe-area-in
   <div class="wrap">
 
     <section class="view" id="today">
-      <h2 class="vh">Today, Tue 15 Dec</h2>
-      <p class="vin">In: Duy, Poppy and Marnie in the office. Tiffany from home.</p>
+      <h2 class="vh">Tue 15 Dec (yesterday)</h2>
+      <p class="vin">What was done, and the plan for the day.</p>
 
       <div class="box donebox">
-        <h3>Done today</h3>
+        <h3>Done Tue 15 Dec</h3>
         <ul>
           <li><b>VIP list sent to Michael</b> at 11:55, cc Vivian. 41 names, every title checked (new Governor, new Consul-General, DFAT Director, Amanda Stoker's new role; Lord Mayor still Adrian Schrinner). Michael to send his Yes/No picks by Fri 18 Dec.</li>
           <li><b>Corporate tables list made:</b> 55 companies from last year's tables, sponsors and members, with membership status. Poppy to check it.</li>
@@ -221,7 +221,7 @@ footer{color:var(--soft);font-size:13px;padding-bottom:max(24px,env(safe-area-in
     </section>
 
     <section class="view" id="tomorrow">
-      <h2 class="vh">Tomorrow, Wed 16 Dec</h2>
+      <h2 class="vh">Today, Wed 16 Dec</h2>
       <p class="vin">In: Duy and Marnie, office. Poppy is off.</p>
 
       <div class="lead"><b>Start of the day, both:</b> follow up today's no-answers (SMS + LinkedIn), then 3 renewal calls each.</div>
@@ -238,17 +238,17 @@ footer{color:var(--soft);font-size:13px;padding-bottom:max(24px,env(safe-area-in
       </li>
       <li>
         <label for="m2-0-1"><input type="checkbox" id="m2-0-1">
-          <span><span class="t">Contact the Parliament House functions team</span><span class="d">Hold the date. Ask about seats, menu, AV, security and if an MP must host. function.bookings@parliament.qld.gov.au</span></span>
+          <span><span class="t">Call Michael Choi</span><span class="d">Confirm the date, remind him his VIP picks are due Fri 18 Dec, and ask him to introduce us to the event manager.</span></span>
         </label>
       </li>
       <li>
         <label for="m2-0-2"><input type="checkbox" id="m2-0-2">
-          <span><span class="t">Call Michael Choi</span><span class="d">Confirm the date. His VIP picks are due Fri 18 Dec (list sent Tue).</span></span>
+          <span><span class="t">Questions ready for the event manager</span><span class="d">Cost per head, menu, AV, security list, room for the lion dance, and what they handle (tickets, payments, guest list?).</span></span>
         </label>
       </li>
       <li>
         <label for="m2-0-3"><input type="checkbox" id="m2-0-3">
-          <span><span class="t">Contact CCCA</span><span class="d">Are they co-hosting, and how many tables? In a 200-seat room, agree early.</span></span>
+          <span><span class="t">Contact CCCA</span><span class="d">Are they co-hosting, and how many seats? With only 180 tickets, agree their number early (they took 80 in 2026).</span></span>
         </label>
       </li>
       <li>
@@ -350,7 +350,7 @@ footer{color:var(--soft);font-size:13px;padding-bottom:max(24px,env(safe-area-in
       </li>
       <li>
         <label for="w3-1-2"><input type="checkbox" id="w3-1-2">
-          <span><span class="t">Draft CNY budget and ticket prices</span><span class="d">For about 200 seats at Parliament House. Single, half table, full table.</span></span>
+          <span><span class="t">Draft the CNY budget</span><span class="d">180 tickets at $280-290 each (Vivian&#39;s numbers). Add costs once the event manager confirms them.</span></span>
         </label>
       </li>
       <li>
@@ -452,7 +452,7 @@ footer{color:var(--soft);font-size:13px;padding-bottom:max(24px,env(safe-area-in
       <h2 class="vh">For Vivian</h2>
       <p class="vin">What needs your decision this week.</p>
 
-      <div class="lead">Two things need your decision this week: the VIP invitations and Parliament House. Also, we are booking renewal calls with expired and due corporate members into your meeting times.</div>
+      <div class="lead"><b>Decided:</b> 180 tickets, then registration closes, at $280-290 per person. <b>Still open:</b> who signs the invitations, and the event manager intro through Michael. We are also booking renewal calls with expired and due corporate members into your meeting times.</div>
       <div class="two">
         <div class="box">
           <h3>VIP invitations</h3>
@@ -463,10 +463,11 @@ footer{color:var(--soft);font-size:13px;padding-bottom:max(24px,env(safe-area-in
         </div>
         <div class="box">
           <h3>Parliament House</h3>
-          <p class="d">The biggest indoor room seats about 176-200 for dinner (both halls together, or the Undumbi Room). Only the outdoor lawn fits 350 like last year. CCCA alone took 80 seats in 2026.</p>
+          <p class="d">Decided: sell 180 tickets, then close registration (about half of the 350 who came in 2026). Michael will introduce us to the event manager to confirm costs, which may be lower than last year.</p>
           <ul class="watch">
-  <li><div><span class="t">Booking</span><span class="d">Is it booked for Wed 10 Feb, and who is our contact? Matthew&#39;s 1 Dec notes said 16 or 17 Feb.</span></div><div class="who">This week</div></li>
-  <li><div><span class="t">Seats</span><span class="d">OK to cap tickets at about 200 and sell tables first? Members: in 2026, 18 member organisations paid for about 74 seats. Only 8 of them are still members (about 40 seats), or about 55-60 seats with TIQ and Shafston. We have 46 members now (69 in Dec 2025). Poppy&#39;s save-the-date invite will show how many want to come.</span></div><div class="who">This week</div></li></ul>
+  <li><div><span class="t">Tickets and price</span><span class="d">180 tickets, then close registration. $280-290 per person.</span></div><div class="who">Decided</div></li>
+  <li><div><span class="t">Event manager</span><span class="d">Michael to introduce us. Then confirm the date (Wed 10 Feb?), costs and what they handle.</span></div><div class="who">This week</div></li>
+  <li><div><span class="t">Seats for members</span><span class="d">In 2026, 18 member organisations paid for about 74 seats; only 8 are still members. We have 46 members now. Sell tables first and keep a waitlist.</span></div><div class="who">FYI</div></li></ul>
         </div>
       </div>
     </section>
@@ -475,21 +476,21 @@ footer{color:var(--soft);font-size:13px;padding-bottom:max(24px,env(safe-area-in
       <h2 class="vh">Watch out</h2>
       <p class="vin">Risks for the CNY Gala and who handles them.</p>
 
-      <div class="lead"><b>CNY Gala:</b> Wed 10 Feb 2027 (not final), likely at Parliament House (about 176-200 seated indoors), with no event organiser. Duy leads, Poppy helps.</div>
+      <div class="lead"><b>CNY Gala:</b> Wed 10 Feb 2027 (not final), likely at Parliament House. 180 tickets at $280-290. Event manager to be introduced by Michael. Duy leads, Poppy helps.</div>
       <div class="box"><ul class="watch">
-  <li><div><span class="t">Smaller room</span><span class="d">Parliament House seats about 176-200 for dinner indoors. Only the outdoor lawn (up to 500) fits more, which is risky in Feb heat or rain. About 350 came in 2026. Fewer seats means price and sponsors matter more. Sell tables first and keep a waitlist.</span></div><div class="who">Vivian to decide</div></li>
-  <li><div><span class="t">No event organiser</span><span class="d">In 2026 Smile Marketing ran tickets, payments, invite emails, SMS, the guest list and the marketing kit. This year we do it all. See the split below.</span></div><div class="who">Whole team</div></li>
+  <li><div><span class="t">Only 180 tickets</span><span class="d">About 350 came in 2026, so half the seats. Sell tables first, keep a waitlist, and close registration at 180.</span></div><div class="who">Decided</div></li>
+  <li><div><span class="t">Event manager</span><span class="d">Michael will introduce us. In 2026 Smile Marketing ran tickets, payments, invite emails, SMS and the guest list. Check what the event manager covers; we do the rest.</span></div><div class="who">Duy, after Michael</div></li>
   <li><div><span class="t">Short on time</span><span class="d">Last year VIP invites went out in late Nov, 13 weeks before the 26 Feb dinner. We have 8 weeks, and Christmas takes 2. Chinese New Year is Sat 6 Feb, so VIP diaries fill fast.</span></div><div class="who">Invites out by Tue 22 Dec</div></li>
   <li><div><span class="t">Date clash</span><span class="d">The HK event is on 17 Feb. If CNY moves to 16 or 17 Feb, they clash.</span></div><div class="who">Vivian to decide</div></li>
-  <li><div><span class="t">CCCA seats</span><span class="d">In 2026 CCCA took 10 tables (80 seats) for $25,000-$30,000 (the files differ). In a 200-seat room that&#39;s 40% of the seats. Agree their number early.</span></div><div class="who">Duy, this week</div></li>
+  <li><div><span class="t">CCCA seats</span><span class="d">In 2026 CCCA took 10 tables (80 seats) for $25,000-$30,000 (the files differ). With 180 tickets that would be almost half. Agree their number early.</span></div><div class="who">Duy, this week</div></li>
   <li><div><span class="t">Duy is out Thu and Fri</span><span class="d">Duy is in Tue and Wed this week. He leaves a CNY handover in WeChat on Wed, and Poppy covers CNY on Fri.</span></div><div class="who">Duy and Poppy</div></li>
   <li><div><span class="t">Parliament House rules</span><span class="d">Catering is in-house only (per venue listings). Ask about guest names for security, AV, room for the lion dance, and whether an MP must host us.</span></div><div class="who">Duy to ask</div></li>
   <li><div><span class="t">Who signs the invitations</span><span class="d">Last year&#39;s invitations came from Gerard Robb (CEO).</span></div><div class="who">Vivian to decide</div></li>
   <li><div><span class="t">One guest list</span><span class="d">In 2026 the VIP, CCCA and free seats weren&#39;t on Eventbrite, so lists had to be cross-checked. Keep every guest in one list from day one.</span></div><div class="who">Poppy</div></li>
   <li><div><span class="t">Team over the break</span><span class="d">Who works 24 Dec - 4 Jan? Some of us are busy or away in January. Jack may help.</span></div><div class="who">Everyone</div></li>
-  <li><div><span class="t">Ticket price</span><span class="d">Vivian doesn&#39;t want less income than 2026. Single seats were $286-$308 incl GST.</span></div><div class="who">Poppy&#39;s budget</div></li></ul></div>
-      <h2 class="sec">No organiser: who does what</h2>
-      <div class="lead">Suggested split. Check it with Vivian.</div>
+  <li><div><span class="t">Ticket price</span><span class="d">$280-290 per person (Vivian). 2026 single seats were $286-$308 incl GST. Cost may be lower than last year: confirm with the event manager.</span></div><div class="who">Decided</div></li></ul></div>
+      <h2 class="sec">Who does what</h2>
+      <div class="lead">Suggested split, until we know what the event manager covers. Check it with Vivian.</div>
       <div class="box"><ul class="watch">
   <li><div><span class="t">Venue</span><span class="d">Book Parliament House: room, menu, AV, security list, floor plan.</span></div><div class="who">Duy</div></li>
   <li><div><span class="t">VIPs</span><span class="d">Michael&#39;s list, invitations, RSVPs, VIP seating.</span></div><div class="who">Duy</div></li>
@@ -501,8 +502,8 @@ footer{color:var(--soft);font-size:13px;padding-bottom:max(24px,env(safe-area-in
   <li><div><span class="t">On the night</span><span class="d">Check-in desk, greeters, seating, raffle. Young Leaders helped in 2026.</span></div><div class="who">Everyone</div></li></ul></div>
       <h2 class="sec">Key dates</h2>
       <div class="steps">
-        <div class="step now"><b>Tue 15 Dec</b><span>Officials list to Michael</span></div>
-        <div class="step"><b>Fri 18 Dec</b><span>Venue, date, VIP picks, CCCA tables, budget</span></div>
+        <div class="step"><b>Tue 15 Dec</b><span>VIP list sent to Michael ✓</span></div>
+        <div class="step now"><b>Fri 18 Dec</b><span>Michael's VIP picks, event manager, CCCA seats, budget</span></div>
         <div class="step"><b>Tue 22 Dec</b><span>VIP invitations out</span></div>
         <div class="step"><b>Tue 5 Jan</b><span>Ticket sales open</span></div>
         <div class="step"><b>Fri 22 Jan</b><span>Early bird ends, VIP RSVPs due</span></div>
